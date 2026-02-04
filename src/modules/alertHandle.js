@@ -18,11 +18,23 @@ export const fetchData = async (e) => {
 
     const formElement = e.target;
     const formData = new FormData(formElement);
-    const pokeName = formData.get('pokeName');
-    const id = getByJpName(pokeName);
 
+    let pokeName = formData.get('pokeName');
+        pokeName = pokeName.trim();
+
+    const katakanaOnlyPattern = /^[ァ-ヶー]+$/;
+    if (!katakanaOnlyPattern.test(pokeName)) {
+        ErrorMessageInvalidInput();
+        return;
+    }
+
+    const id = getByJpName(pokeName);
     console.log(pokeName);
     console.log(id);
+    if (id === "未発見") {
+        ErrorMessageNotFound();
+        return;
+    }
 
     const dir00 = "pokemon-species";
     const dir01 = "pokemon";
@@ -51,7 +63,7 @@ export const fetchData = async (e) => {
         console.log("取得したデータ_Poke", dataPoke);
         console.log("取得したデータ_characteristic", dataChar);
 
-        let JapaneseFlavorText = "そのポケモンのデータは無いようじゃ";
+        let JapaneseFlavorText = "カイセツデータガアリマセン";
         let OfficialImg = "./src/data/ImageNotFound.png";
         let JapaneseCharacter = "";//無いものも多いので空欄
 
@@ -87,7 +99,6 @@ export const fetchData = async (e) => {
 
     } catch (error) {
         console.error("エラーが発生しました", error);
-        // ErrorMessage(error);
     }
 };
 
@@ -108,9 +119,18 @@ export const ShowData = (
     document.querySelector("#js-result").innerHTML = htmlContent;
 }
 
-export const ErrorMessage = (error) => {
+export const ErrorMessageNotFound = (error) => {
     const htmlContent =`
     <div>おっと！？そのポケモンはこのデータベースでは知られていないようじゃ…</div>
+    <div>世の中にはまだ知らないポケモンがいっぱいじゃのう。ふぉっふぉっふぉ</div>
+    `;
+    document.querySelector("#js-result").innerHTML = htmlContent;
+}
+
+export const ErrorMessageInvalidInput = (error) => {
+    const htmlContent =`
+    <div>全角カタカナで入れてくれんかのぅ？</div>
+    <div>途中で余分なスペースとか入っておらんか？</div>
     `;
     document.querySelector("#js-result").innerHTML = htmlContent;
 }
