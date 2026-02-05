@@ -121,8 +121,10 @@ export const ShowData = (
 
 export const ErrorMessageNotFound = (error) => {
     const htmlContent =`
-    <div>おっと！？そのポケモンはこのデータベースでは知られていないようじゃ…</div>
-    <div>世の中にはまだ知らないポケモンがいっぱいじゃのう。ふぉっふぉっふぉ</div>
+    <div>おっと！？</div>
+    <div>そのポケモンはまだ知られていないようじゃ…</div>
+    <div>世の中にはまだ知らないポケモンがいっぱいじゃのう。</div>
+    <div>ふぉっふぉっふぉ</div>
     `;
     document.querySelector("#js-result").innerHTML = htmlContent;
 }
